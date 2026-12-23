@@ -148,32 +148,27 @@ mapping does not exist yet and is a **proposal**, not a current fact.
 
 Nitrox looks like a small studio that is visibly mid-build, not a company pretending to be finished.
 
-- **Editorial before corporate.** Serif display type, hairline rules, and generous reading widths. Not a
-  wall of identical SaaS cards.
-- **One identity, not three costumes.** Blue field + paper + ink is the composition. Products get accents;
-  they do not get a separate website language.
-- **Honest surfaces.** No fake dashboards, no invented screenshots, no decorative 3D standing in for a
-  product. Product marks and type carry the page until real UI exists.
-- **Lowercase and human.** The copy sounds like people. Capitalisation for "premium" would erase the most
-  distinctive part of the voice.
-- **Quiet motion.** One reveal, small hover lifts, no scroll hijacking.
+- **System screen before sales page.** One clear statement, a short explanation, and a compact index of real work.
+- **One identity.** The site's blue field, white/ink type, and shared navigation do the work; products do not need a second company-site visual language.
+- **Honest surfaces.** No fake dashboards, invented screenshots, dates, integrations, or progress theatre.
+- **Lowercase and human.** The copy sounds like people, not a marketing department.
+- **Quiet interaction.** Links and rows respond clearly; motion is optional and reduced-motion safe.
 
-### 2.2 The Blueprint composition
+### 2.2 The system-screen composition
 
-The homepage runs a four-band structure:
+The homepage is a deliberately small, BSOD-adjacent studio index:
 
 ```
-blue field (thesis)  ->  paper (work + beliefs)  ->  workbench tint  ->  blue field (invitation)
+blue / paper field (thesis)  ->  selected work  ->  bench index  ->  plain footer
 ```
 
 | Band | Token | Role |
 |---|---|---|
-| Blue field | `--blue` `#3232ff` | Hero and closing only. The recognisable brand surface. |
-| Paper | `--paper` `#f6f4ef` | Reading surface for work and beliefs. |
-| Workbench tint | `--paper-2` `#eeece3` | One step darker; marks experiments as a different surface. |
-| Ink | `--ink` `#0b0b10` | Text. Near-black, never pure black. |
+| Page field | Shared `--page-bg` | Blue in the default dark theme; paper in light theme. |
+| Page text | Shared `--page-text` / `--page-soft` | High-contrast statement and quieter supporting copy. |
+| Rules | Shared `--page-line` | Separate rows without cards or extra surfaces. |
 
-Anything that adds a fifth surface to a parent page needs a reason and a place in this doc.
+The layout borrows the BSOD page's open space, restrained system typography, and directness. It does not copy the error message, QR block, or stop-code content. The existing shared theme and navigation remain in place.
 
 ### 2.3 What Nitrox design is not
 
@@ -311,7 +306,7 @@ Values are the implemented homepage values; the shell pages use a smaller fixed 
 
 | Role | Size | Line height | Tracking | Family |
 |---|---|---|---|---|
-| Hero title | `clamp(2.9rem, 7.2vw, 6.1rem)` | `0.99` | `-0.015em` | Instrument Serif |
+| Hero title | `clamp(2.7rem, 7.4vw, 5.6rem)` | `1.04` | `-0.055em` | Inter, weight 300 |
 | Section title | `clamp(2.2rem, 4.4vw, 3.6rem)` | `1.02` | `-0.015em` | Instrument Serif |
 | Closing title | `clamp(2.3rem, 5.2vw, 4.2rem)` | `1.02` | `-0.015em` | Instrument Serif |
 | Plate name | `2.1rem` | `1` | `-0.01em` | Instrument Serif |
@@ -369,28 +364,22 @@ No `border-radius: 4px` tech-card look. No mixing a sharp card and a 28px pill i
 
 | Context | Value |
 |---|---|
-| Homepage content width | `min(1120px, 100% - 48px)` |
+| Homepage content width | `min(880px, 100% - 48px)` |
 | Inner-page column | `max-width: 900px`, padding `0 24px 40px` (nav sits outside it) |
 | Nav pill | `width: max-content`, `max-width: calc(100vw - 32px)` |
-| Section vertical padding | `clamp(4rem, 8vw, 7rem)` |
-| Hero padding | `3.5rem 0 2.75rem` |
-| Closing padding | `clamp(4.5rem, 9vw, 7.5rem)` |
-| Plate padding | `clamp(1.5rem, 2.6vw, 2.25rem)` |
+| Homepage hero padding | `clamp(1rem, 4vh, 2.5rem) 0 clamp(2.5rem, 7vh, 5rem)` |
+| Homepage section spacing | `clamp(2.5rem, 7vh, 4.5rem)` |
 
 Spacing values in use: `0.25`, `0.4`, `0.6`, `0.65`, `0.75`, `0.9`, `1.1`, `1.25`, `1.4`, `1.5`, `1.6`,
 `1.75`, `2`, `2.25`, `2.75`, `3`, `3.25`, `4`. That is effectively a 4px-based scale with editorial
 exceptions. New work should prefer the nearest existing step over inventing `1.37rem`.
 
-### 5.3 Editorial asymmetry
+### 5.3 Homepage rhythm
 
-The homepage deliberately avoids a symmetric card grid:
-
-- Work spread is `1.32fr 0.92fr`, not 1:1.
-- Tesseract plate sits at the top; Prism plate is pushed down `3.25rem`.
-- Plates have different heights in effect; the row is not force-equalised.
-- "More work soon" is a full-width rule-bounded row, not a third card.
-
-On narrow screens the asymmetry collapses: single column at `860px`, plate offset removed.
+- One reading column; no hero watermark, product cards, or decorative panels.
+- Selected work and bench items use full-width rows with hairline separators.
+- Each row gives the name, one short description, and a plain-language status.
+- The work index stays visually quieter than the opening statement.
 
 ### 5.4 Breakpoints
 
@@ -519,66 +508,38 @@ lowercase and verbs: "see the work", "join us", "all projects".
 The legacy `styles.css` also defines a `.btn` for cards with different padding and radius. This is a real
 name collision; see §13.3.
 
-### 6.4 Hero field
+### 6.4 Homepage intro
 
-- Blue `--blue`, white text, `overflow: hidden`.
-- Hourglass outline watermark: lives in a `.hero-stage.wrap` layer that is the same width as `.hero-inner`
-  (`min(1120px, 100% - 48px)`, centred, `inset: 0`), so it is anchored to the **content column**, not the
-  window. Top edge `25%` down the field measured from the navbar, `height: 70%` of the field with
-  `width: auto` so the 141:152 ratio holds, opacity `0.18`, stroke `white` at `0.6`.
-- Right edge: `calc(-1 * min(15%, (100vw - 100%) / 2))` — 15% of the column past its right edge (the bleed
-  the 100%-zoom layout wants), capped by the empty margin outside the column so the mark stays whole when
-  the window is barely wider than the copy. It never moves with the window independently of the copy.
-- Below `760px`: former viewport-width size, `min(46vw, 520px)` at `top: 24%` (the short phone field already
-  put it about a quarter down).
-- History: until 10.23.2026 it was a direct child of the field, `top: 46%` + `translateY(-50%)`,
-  `width: min(46vw, 520px)`, `right: -6%` of the **field**. That pinned its top edge within ~10px of the
-  navbar on desktop and sent it to the window edge whenever the page was zoomed out.
-- Eyebrow: mono, `0.7rem`, `0.12em` tracking, `0.75` opacity, with a 6px dot before it.
-- Title max `15ch`; lede max `46ch` at `0.9` white.
-- The watermark is decorative: `aria-hidden="true"`, `pointer-events: none`.
-- The hero carries no product cards. The stance comes first; work comes after.
+Source: `index.html`, `home.css`.
 
-### 6.5 Product plates
+- Shared page field and theme tokens; no extra hero background or image layer.
+- One small studio kicker, one large Inter statement, one short lede, and one text link to the about page.
+- Title uses `clamp(2.7rem, 7.4vw, 5.6rem)`, weight 300, line-height `1.04`, and `-0.055em` tracking.
+- Emphasis is a simple underline and italic, never a gradient or glow.
+- The content column is capped at `880px`; the title measure is `14ch`.
 
-Source: `home.css` `.work-plate`.
+### 6.5 Homepage work rows
 
-```
-radius        26px
-min-height    380px
-padding       clamp(1.5rem, 2.6vw, 2.25rem)
-background    product tint
-border        1px inset via box-shadow
-hover         translateY(-5px), accent-tinted shadow
-```
+Source: `home.css` `.home-row`.
 
-Contents, in order: 58px product mark, product name (serif), italic tagline, short body (`34ch`), footer
-row with a mono status chip and a "visit" link. The footer is pinned with `margin-top: auto`; plates can
-grow without the footer floating.
+- No product plates or card chrome. A row is the link when a real destination exists.
+- Desktop grid: name, short description, plain-text status, and a small trailing arrow.
+- One-pixel rules use `--page-line`; hover uses the shared `--panel-hover` token.
+- On narrow screens, the description moves below the name/status line; no horizontal scrolling.
+- Product marks and longer descriptions belong on the product pages, not the studio homepage.
 
-Hover glow (current, restrained):
+### 6.6 Status text
 
-- Tesseract: `0 16px 40px rgba(161, 97, 234, 0.18)`
-- Prism: `0 16px 40px rgba(90, 190, 80, 0.18)`
-
-This is the only place a colored glow is currently allowed. It is a hover state, not a resting style.
-
-### 6.6 Status chips
-
-- Mono, `0.62rem`, `0.09em` tracking, lowercase.
-- Pill, `0.4rem 0.65rem` padding.
-- Plate chips use `--plate-chip-bg` / `--plate-chip-line`; bench chips use `--home-line`.
-- Text is always a plain-language state: `in development · waitlist open`, `early development`,
-  `coming soon`, `exploring`. Never a date, never a percentage, never a fake progress bar.
+- Status is a short, plain-language state, not a chip or progress indicator.
+- Keep existing distinctions such as `in development · waitlist open`, `early development`, `coming soon`, and `exploring`.
+- Do not invent percentages, dates, or availability claims.
 
 ### 6.7 Index rows (the workbench)
 
 - Full-width rows separated by hairlines, no card chrome.
-- Grid: `200px minmax(0, 1fr) auto` — name, description, tag.
-- Padding `1.4rem 0.25rem`; hover paints `--home-hover` across the row.
-- The whole row is a link when the item has a page; otherwise it is a `<div>` with no fake affordance.
-- The section sits on `--paper-2` with top and bottom hairlines, which is what makes it read as a
-  different surface without adding a new color.
+- Grid: name, description, and status; on mobile the description moves to its own line.
+- The whole row is a link only when the item has a real page; otherwise it is a `<div>` with no fake affordance.
+- The bench stays on the same page surface; it does not introduce another background tint.
 
 ### 6.8 Community big buttons
 
@@ -661,34 +622,24 @@ Rules:
 
 ## 8. Motion and interaction
 
-### 8.1 The one reveal
+### 8.1 No page-level reveal
 
-Source: `home.js`, `home.css` `[data-reveal]`.
+The homepage has no scroll-triggered animation or page-specific JavaScript. Content is visible immediately; the shared navigation script is the only enhancement required for the shell.
 
-- `IntersectionObserver`, threshold `0.12`, `rootMargin: 0px 0px -6% 0px`.
-- On intersect: add `.is-in`, then `unobserve`.
-- CSS: opacity `0 → 1`, `translateY(14px) → 0`, `0.7s cubic-bezier(0.2, 0.7, 0.2, 1)`.
-- Stagger: `transition-delay: calc(var(--i, 0) * 80ms)`; authors set `style="--i:1"` per block.
-- Without `IntersectionObserver`, every block is revealed immediately.
-- `prefers-reduced-motion: reduce` disables the transform, fade, and component transitions.
-
-Rules:
-
-- One reveal per block. Do not chain a second animation onto the same element.
-- Do not animate content that must be readable immediately (nav, body copy above the fold, error pages).
-- No scroll hijacking, parallax, pinned sections, or cursor followers in the parent brand.
+- Keep page content readable if JavaScript is unavailable.
+- Do not add an entrance animation just to make the page feel active.
+- `prefers-reduced-motion: reduce` still disables link and navigation transitions.
 
 ### 8.2 Hover vocabulary
 
 | Element | Motion |
 |---|---|
 | Button | `translateY(-2px)` + shadow |
-| Plate | `translateY(-5px)` + accent shadow |
-| Plate arrow | `translateX(4px)` |
+| Work row | Shared hover tint; no lift |
 | Big button | `translateY(-2px)`, arrow `translateX(3px)` |
 | Nav link | `translateY(-1px)` + tint |
 
-Duration `0.2–0.35s`, standard `ease`. No bounce, no spring, no scale above `1.02` on the parent site.
+Motion stays small and communicates an interactive target; it is not decoration.
 
 ### 8.3 Focus
 
@@ -702,13 +653,9 @@ Duration `0.2–0.35s`, standard `ease`. No bounce, no spring, no scale above `1
 | Token-ish value | Use |
 |---|---|
 | `160–200ms` | Small state changes (theme button, link tint) |
-| `250–300ms` | Hover lifts, arrow shifts |
-| `700ms` | Reveal |
-| `80ms` | Stagger step |
+| `250–300ms` | Hover lifts and arrow shifts on shared components |
 
-If a new animation needs a fifth duration, it probably needs a reason, not a token.
-
----
+The homepage itself uses only a restrained row tint and arrow transition.
 
 ## 9. Texture, depth, and glow
 
@@ -785,14 +732,13 @@ off-brand.
 
 ### 10.3 Page copy pattern
 
-The homepage follows: stance → explanation → proof of work → beliefs → bench → invitation.
+The homepage follows: stance → one-sentence studio description → selected work → bench → useful links.
 
-- Headline carries the stance, not the company description.
-- The lede explains the studio in one sentence.
-- Sections are titled as statements ("software should get out of the way."), not labels
-  ("Our Values").
-- Section labels are optional and were deliberately commented out on the homepage; the mono label system
-  exists for when a page needs numbering.
+- The headline carries the stance, not a company description.
+- The lede explains the studio once; the about page holds the longer story.
+- The work list shows the two projects with pages; the bench holds only a few early experiments.
+- The projects page owns the wider roadmap and guiding principles. Do not repeat them on the homepage.
+- Links name their destination; no extra CTA section is needed.
 
 ### 10.4 Microcopy
 
@@ -808,7 +754,7 @@ The homepage follows: stance → explanation → proof of work → beliefs → b
 ### 11.1 Non-negotiables
 
 - Visible focus on every interactive element, in every theme.
-- `prefers-reduced-motion` respected for reveals and component transitions.
+- `prefers-reduced-motion` respected for navigation and link transitions.
 - Keyboard order follows visual order; the mobile menu supports `Escape`, outside click, and returns focus
   to the toggle.
 - `aria-pressed` on toggle-style controls; `aria-expanded` / `aria-controls` on the menu.
@@ -818,18 +764,17 @@ The homepage follows: stance → explanation → proof of work → beliefs → b
 ### 11.2 Contrast
 
 - Body copy targets WCAG AA (`4.5:1`), large display text `3:1`.
-- `--ink-soft` on paper and `--home-ink-soft` on dark are the first things to check after a change.
+- `--page-soft` on the blue and paper surfaces is the first thing to check after a change.
 - Accent greens and purples are surface/trim colors, not body colors.
-- **Not audited.** No contrast pass has been recorded for the plate tints, the mono faint labels, or the
-  dark-mode hover states. Treat "looks fine" as unverified.
+- **Not audited.** No full contrast pass has been recorded for the faint metadata or hover states. Treat
+  "looks fine" as unverified.
 
 ### 11.3 Known gaps
 
 - No skip link.
-- The homepage reveal is the only motion policy; no reduced-motion test has been recorded on inner pages.
 - The theme picker is homepage-only, so a user cannot change theme from `about` / `projects` / `community`
   even though the stored preference applies there.
-- Focus order on the work plates has not been keyboard-tested.
+- Homepage work-row focus order has not been keyboard-tested.
 - The 404 page has no navbar and no skip target.
 
 These are tracked as follow-ups, not silently accepted.
@@ -841,7 +786,7 @@ These are tracked as follow-ups, not silently accepted.
 - `backdrop-filter` is expensive; the parent brand uses it only on the legacy product cards in
   `styles.css`, not on the homepage. Do not introduce glass panels casually.
 - Images need explicit dimensions.
-- JS is progressive: the navbar injection and reveal are enhancements; the page content is in the HTML.
+- JS is progressive: navbar injection is an enhancement; the page content is in the HTML.
 
 ### 11.5 Review checklist
 
@@ -918,7 +863,7 @@ A visual experiment never silently becomes the house style because it looked goo
 | File | Scope |
 |---|---|
 | `styles.css` | Shared shell: tokens, body/page, navbar, inner-page blocks, community buttons, legacy cards |
-| `home.css` | Homepage only: hero, plates, beliefs, bench, closing, reveal |
+| `home.css` | Homepage only: intro, selected-work rows, bench rows, footer |
 | `404-styles.css` | 404 only |
 | `win.css` + `bsod-styles.css` | `:3` page only |
 | `navbar.html` | Shared nav markup |

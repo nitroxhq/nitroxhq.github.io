@@ -73,7 +73,7 @@ These are not style preferences:
 
 | Path | Role |
 |---|---|
-| `index.html`, `home.css`, `home.js` | Homepage — the current design reference |
+| `index.html`, `home.css` | Homepage — compact system-screen studio index |
 | `styles.css` | Shared shell, tokens, navbar, legacy inner-page blocks |
 | `navbar.html`, `script.js`, `theme.js` | Shared nav, link injection, pre-paint theme |
 | `about.html`, `projects.html`, `community.html` | Older inner-page shell; migrate to the homepage system when touched for design work |

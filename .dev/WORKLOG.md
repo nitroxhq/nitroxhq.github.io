@@ -1338,3 +1338,25 @@ homepage (now `og-index.html`). Then merge `dev` into `main`. The site still run
 
 - New homepage in another thread; do not update `./index.html` links until it exists.
 - Consider whether `NITROX_LINKS` should also own the navbar `community` href.
+
+---
+
+## 12.23.2026 — Homepage compression / system-screen direction
+
+### Overview
+
+Replace the oversized marketing-style homepage with a compact, BSOD-adjacent studio index. Keep the existing shared navbar, theme behavior, metadata, real project destinations, and honest project states. The homepage should introduce Nitrox once, show the two projects with pages, list a few experiments, and route longer company/project context to the existing pages.
+
+### What changed
+
+- Replaced the multi-band marketing layout with one short intro, two selected-work rows, three bench rows, and a plain footer.
+- Replaced the 695-line homepage stylesheet with a smaller page-scoped row/layout stylesheet; removed the unused reveal script.
+- Kept the shared navigation and theme system; did not change shared chrome.
+- Updated `DESIGN.md` and `AGENTS.md` to describe the new homepage precedent and its content boundaries.
+
+### Validation
+
+- Local HTTP server returned `200` for `/`, `about.html`, `projects.html`, `community.html`, and `bsod.html`.
+- Firefox headless renders checked at `1440×1700`, `390×1400`, and `320×1200`; the mobile layout was adjusted after catching overflow from the content column's box sizing.
+- Tesseract and Prism destinations returned `200`. The old tab-manager URL returned `404`, so the bench item is intentionally not a link.
+- `git diff --check` passes. Keyboard interaction and a measured contrast audit remain unchecked.
