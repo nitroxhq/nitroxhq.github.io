@@ -1006,3 +1006,18 @@ became product language.**
 | [`.dev/docs/community-app-icons.md`](docs/community-app-icons.md) | Real app-icon sourcing |
 | [`.dev/landing-indexhtml-redesign-deepseek-plan.md`](landing-indexhtml-redesign-deepseek-plan.md) | The pass that produced the homepage system |
 | [`.dev/human-learning.md`](human-learning.md) | Why the browser behaves the way it does (tokens, cascade, flow-root) |
+
+
+## 14. Homepage + navigation refresh (2026-12-23)
+
+The current combined homepage intentionally supersedes the older BSOD homepage and floating-pill nav descriptions above.
+
+- **Homepage composition:** retain the compact 880px column, dense row rhythm, and simple footer. The hero has no eyebrow/kicker; the exact studio description is the lede.
+- **Section hierarchy:** the primary work section is titled `flagship`; section headings use Instrument Serif. Product rows remain hairline-separated and do not gain a full-row hover fill.
+- **Links:** project rows with real destinations are whole-row anchors, but the project name remains visibly underlined so the affordance survives without a hover-only background. Unavailable/concept-only work remains a non-link.
+- **Navigation:** a square-edged, dark-navy page bar replaces the floating pill and theme picker. It uses the local Geist Mono font, understated underlined links, and a responsive menu. `webpage controls` is the public label for the controls page. Theme preference logic remains available to legacy pages, but the shared nav no longer exposes a picker.
+- **Color:** `--nitrox-night: #070725` is the nav surface token. The blue-screen field remains `#3232ff`; foreground white is softened to `#e5e5e5` through `--win-fg`, with muted copy derived from that value.
+- **Motion:** nav labels use a small stepped tracking/shadow change on hover as a CSS-only pixel-like accent. It is not a separate pixel font; the installed local font is Geist Mono. Reduced-motion handling remains required.
+- **Spacing:** navbar-to-hero and hero-to-section gaps are intentionally tighter than the previous homepage.
+
+The global fleet instruction in `fleet/corefiles/AGENTS.md` now discourages redundant eyebrow labels. Use them only when they add non-repeated context; otherwise they create a second, competing hierarchy and make the page feel templated.

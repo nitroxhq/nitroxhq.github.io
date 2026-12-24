@@ -1338,3 +1338,18 @@ homepage (now `og-index.html`). Then merge `dev` into `main`. The site still run
 
 - New homepage in another thread; do not update `./index.html` links until it exists.
 - Consider whether `NITROX_LINKS` should also own the navbar `community` href.
+
+
+## 2026-12-23 — Combine homepage redesign directions
+
+### Overview
+Combined the compact ChatGPT layout and footer with Copilot's explicit destination-link treatment. Restored the studio's original one-sentence description; removed the hero eyebrow and "early ideas, not promises" aside; renamed the main work section to "flagship"; restored Instrument Serif for the hero and section headings; and tightened vertical spacing. Project rows with destinations are full-row anchors with visible underlined names, while non-destination concepts remain plain rows.
+
+Replaced the floating-pill navbar and theme picker with a square-edged navy bar using local Geist Mono. Added the `webpage controls` label, the `--nitrox-night` token, and the softened `#e5e5e5` foreground. Added a CSS-only stepped hover accent, with reduced-motion support. Updated the global fleet guidance to avoid redundant eyebrow labels for hierarchy, scanning, and anti-template reasons.
+
+### Validation / not checked
+- Firefox headless renders checked at 1440px, 390px, and 320px; the 320px row layout was adjusted to stack name, description, and status without collision.
+- `node --check` passes for `script.js`; HTML parser checks pass for the page and injected navbar; `git diff --check` passes.
+- Tesseract and Prism destinations return HTTP 200. The tab-manager destination returned 404, so that bench item is deliberately not linked.
+- Foreground `#e5e5e5` against the blue field `#3232ff` measures about 5.49:1; the adjusted muted foreground is about 4.69:1. Foreground against the navbar `#070725` is about 15.64:1.
+- The preview server responds locally on nebulon at port 8766, but R2 cannot reach it over the LAN; the firewall still needs an administrator-authorized `8766/tcp` rule. Keyboard interaction and reduced-motion behavior were reviewed in CSS but not manually exercised in a live browser.

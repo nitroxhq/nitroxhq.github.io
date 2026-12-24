@@ -92,45 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        // Theme picker is homepage-only for now. The saved theme still applies
-        // on every page via theme.js.
-        if (!document.body.classList.contains('home')) {
-          const themeGroup = document.querySelector('.nav-theme');
-          if (themeGroup) themeGroup.remove();
-        }
-
-        // Theme picker: device / dark / light
-        const themeButtons = document.querySelectorAll('.theme-btn');
-        if (themeButtons.length) {
-          const THEME_KEY = 'nitrox-theme';
-          const root = document.documentElement;
-          const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-          const syncThemeUi = (value) => {
-            themeButtons.forEach(btn => {
-              btn.setAttribute('aria-pressed', String(btn.dataset.themeValue === value));
-            });
-            if (themeMeta) {
-              const paperPage = value === 'light' && !document.body.classList.contains('home');
-              themeMeta.setAttribute('content', paperPage ? '#f6f4ef' : '#3232ff');
-            }
-          };
-
-          const setTheme = (value) => {
-            root.dataset.theme = value;
-            try {
-              localStorage.setItem(THEME_KEY, value);
-            } catch (error) {
-              /* private mode: the theme still applies for this page */
-            }
-            syncThemeUi(value);
-          };
-
-          syncThemeUi(root.dataset.theme || 'device');
-          themeButtons.forEach(btn => {
-            btn.addEventListener('click', () => setTheme(btn.dataset.themeValue));
-          });
-        }
       })
       .catch(err => console.error("Failed to load navbar:", err));
   }
