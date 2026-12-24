@@ -1345,7 +1345,7 @@ homepage (now `og-index.html`). Then merge `dev` into `main`. The site still run
 ### Overview
 Combined the compact ChatGPT layout and footer with Copilot's explicit destination-link treatment. Restored the studio's original one-sentence description; removed the hero eyebrow and "early ideas, not promises" aside; renamed the main work section to "flagship"; restored Instrument Serif for the hero and section headings; and tightened vertical spacing. Project rows with destinations are full-row anchors with visible underlined names, while non-destination concepts remain plain rows.
 
-Replaced the floating-pill navbar and theme picker with a square-edged navy bar using local Geist Mono. Added the `webpage controls` label, the `--nitrox-night` token, and the softened `#e5e5e5` foreground. Added a CSS-only stepped hover accent, with reduced-motion support. Updated the global fleet guidance to avoid redundant eyebrow labels for hierarchy, scanning, and anti-template reasons.
+Replaced the floating-pill navbar and theme picker with a transparent, unboxed nav using Inter Medium through the shared sans-serif variable. Added the `webpage controls` label, the `--nitrox-night` token, and the softened `#e5e5e5` foreground. Added a CSS-only stepped hover accent, with reduced-motion support. Removed the inherited BSOD top padding from the homepage so its navbar aligns with inner pages; reduced the hero headline size. Updated the global fleet guidance to avoid redundant eyebrow labels for hierarchy, scanning, and anti-template reasons.
 
 ### Validation / not checked
 - Firefox headless renders checked at 1440px, 390px, and 320px; the 320px row layout was adjusted to stack name, description, and status without collision.
