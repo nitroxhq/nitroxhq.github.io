@@ -88,6 +88,15 @@ The sources vary in type names and fields. The schema needs reconciliation and v
 |---|---|---|---|---|
 | App stack | No decided standard yet | Tauri 2 + React + TS + Vite + Tailwind proposed | Desktop plus web from one codebase | Proposed |
 | Content storage | Readable, portable formats | Markdown + YAML, JSON layout manifests | Portability and offline use | Proposed |
+| Website theme | Dark canvas, light picker scoped to the landing page | Dark **and** light on every page; device / dark / light picker; shares the `nitrox-theme` key with the parent site | Same origin, so one brand preference should follow a visitor between the two sites; the palette is one `light-dark()` token block rather than a duplicated dark set | Decided |
+| Website light canvas | Warm-white surface | Lavender `#f4effc` with dark ink | White cards and the white nav pill need a tinted canvas; grain stays a dark-only treatment | Decided |
+| Website navigation | Floating white pill | Same pill, unchanged: tesseract brand, nitrox mark, product links | Shared chrome, not a lookalike | Inherited |
+| Website display type | Parent marketing faces | EB Garamond for headings, Instrument Sans for UI | Product voice; already shipped on the landing page | Decided |
+| Website icons | Phosphor via CDN | Phosphor duotone vendored inline as a `<symbol>` sprite | Offline rendering with no CDN dependency | Decided |
+
+Site-level implementation notes, decisions and rollback live in the tesseract repo: .dev/docs/navbar-theme-system.md and .dev/WORKLOG.md.
+
+
 
 Tesseract is currently the reference app doc and the source of much of the technical precedent. Its proposed stack is not yet a Nitrox standard; see [00-docs-meta.md](00-docs-meta.md#3-nitrox-technical-precedent).
 
