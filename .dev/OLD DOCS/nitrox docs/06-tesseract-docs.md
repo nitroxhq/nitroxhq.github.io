@@ -1,3 +1,5 @@
+> 12.30.2026 11:41pm NITROX DOCS
+
 > **Status:** Intended product scope and source-documented intent — not implementation evidence. No item below is a first-release promise, and no feature is confirmed as implemented. Unless explicitly prioritized later, delivery phase is **phase unassigned**.
 >
 > Previously `tesseract-requirements.md`. Format follows [00-docs-meta.md](00-docs-meta.md).
